@@ -15,9 +15,7 @@ class Media extends Model
         'poster',
     ];
 
-    /**
-     * Relasi: satu Media dapat dimiliki oleh banyak User.
-     */
+    
     public function users(): BelongsToMany
     {
         return $this->belongsToMany(User::class)
