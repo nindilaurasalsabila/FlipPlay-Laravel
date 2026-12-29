@@ -4,60 +4,66 @@ FlipPlay adalah platform hiburan digital yang digunakan untuk menampilkan berbag
 
 Frontend FlipPlay dikembangkan menggunakan HTML, CSS, dan JavaScript serta terintegrasi dengan backend Laravel melalui REST API.
 
-Frontend dan backend disimpan dalam dua repository GitHub yang terpisah.
+Frontend dan backend berada dalam satu repository GitHub untuk memudahkan pengelolaan dan dokumentasi project.
+
+## Repository
+
+GitHub Repository:
+
+https://github.com/nindilaurasalsabila/FlipPlay-Laravel
+
+Frontend berada di direktori `frontend/`, sedangkan backend Laravel berada di direktori utama repository.
 
 ## Teknologi yang Digunakan
 
 - HTML
 - CSS
 - JavaScript
+- Tailwind CSS
 - Fetch API
 - JWT Authentication
+- FormData
 - Node.js dan npm
 - dotenv
 - Laravel REST API (Backend)
-
-## Repository
-
-**Frontend Repository:**
-
-https://github.com/nindilaurasalsabila/FlipPlay
-
-**Backend Repository:**
-
-https://github.com/nindilaurasalsabila/FlipPlay-Laravel
-
-Backend menggunakan Laravel sebagai REST API untuk menangani autentikasi, pengelolaan data media, dan fitur Creator Studio.
-
-Dokumentasi endpoint API dapat dilihat pada file `docs/API_ENDPOINTS.md` di repository backend.
 
 ## Persyaratan
 
 Sebelum menjalankan aplikasi, pastikan sudah menginstal:
 
-- PHP dan Laravel untuk menjalankan backend.
+- PHP sesuai persyaratan project.
+- Composer.
+- MySQL.
 - Node.js dan npm.
-- Visual Studio Code.
-- Ekstensi Live Server pada Visual Studio Code.
+- Visual Studio Code atau editor kode lainnya.
 - Web browser.
+- Python atau ekstensi Live Server pada Visual Studio Code.
 
 ## Instalasi dan Konfigurasi
 
-### 1. Clone Repository Frontend
+### 1. Clone Repository
+
+Clone repository utama:
 
 ```bash
-git clone https://github.com/nindilaurasalsabila/FlipPlay.git
+git clone https://github.com/nindilaurasalsabila/FlipPlay-Laravel.git
 ```
 
-Masuk ke folder proyek:
+Masuk ke folder repository:
 
 ```bash
-cd FlipPlay
+cd FlipPlay-Laravel
 ```
 
-### 2. Install Dependencies
+### 2. Install Dependencies Frontend
 
-Jalankan perintah:
+Masuk ke direktori frontend:
+
+```bash
+cd frontend
+```
+
+Jalankan:
 
 ```bash
 npm install
@@ -91,34 +97,62 @@ Jalankan perintah:
 npm run generate-config
 ```
 
-Perintah tersebut menjalankan script `scripts/generate-config.js` untuk membaca konfigurasi dari file `.env` dan menghasilkan file konfigurasi JavaScript yang digunakan oleh frontend.
+Perintah tersebut menjalankan script `scripts/generate-config.js` untuk membaca konfigurasi dari file `.env` dan menghasilkan file:
+
+```text
+src/js/config.js
+```
+
+File tersebut digunakan oleh frontend untuk menentukan alamat backend API.
 
 ### 5. Jalankan Backend
 
-Clone dan jalankan repository backend secara terpisah.
+Backend Laravel berada di direktori utama repository.
 
-Repository:
+Buka terminal baru dari direktori utama project:
 
-https://github.com/nindilaurasalsabila/FlipPlay-Laravel
+```powershell
+cd ..
+```
 
-Pastikan database sudah dikonfigurasi dan backend Laravel berjalan.
-
-Contoh menjalankan backend:
+Jalankan backend:
 
 ```bash
 php artisan serve --port=8001
 ```
 
+Backend dapat diakses melalui:
+
+```text
+http://127.0.0.1:8001
+```
+
+Base URL API:
+
+```text
+http://127.0.0.1:8001/api
+```
+
+Pastikan konfigurasi database MySQL dan migration backend sudah dilakukan.
+
 ### 6. Jalankan Frontend
 
-Buka folder frontend menggunakan Visual Studio Code.
+Buka terminal baru, kemudian masuk kembali ke direktori frontend:
 
-Jalankan file `src/index.html` menggunakan ekstensi Live Server.
+```powershell
+cd "C:\Users\NINDY LAURA S\FlipPlay-Laravel\frontend"
+```
+
+Jalankan frontend menggunakan Python:
+
+```bash
+py -m http.server 5500 --directory src
+```
 
 Frontend dapat diakses melalui:
 
 ```text
-http://localhost:5500
+http://127.0.0.1:5500
 ```
 
 Pastikan backend dan frontend sama-sama berjalan agar fitur yang membutuhkan API dapat digunakan.
@@ -144,7 +178,7 @@ Pastikan backend dan frontend sama-sama berjalan agar fitur yang membutuhkan API
 
 - Tampilan menu disesuaikan berdasarkan role pengguna.
 - Menu Creator Studio hanya ditampilkan kepada pengguna dengan role Creator.
-- Pengguna biasa tidak dapat mengakses fitur khusus Creator.
+- Pengguna biasa tidak mendapatkan akses ke fitur khusus Creator.
 
 ### 4. Creator Studio
 
@@ -167,6 +201,7 @@ Pastikan backend dan frontend sama-sama berjalan agar fitur yang membutuhkan API
 Frontend berkomunikasi dengan backend Laravel menggunakan Fetch API.
 
 Integrasi meliputi:
+
 - Pengiriman request HTTP ke backend.
 - Pengiriman data dalam format JSON.
 - Pengiriman token JWT pada request yang membutuhkan autentikasi.
@@ -176,7 +211,7 @@ Integrasi meliputi:
 ## Struktur Proyek
 
 ```text
-FlipPlay/
+frontend/
 |-- src/
 |   |-- index.html
 |   |-- auth.html
@@ -200,9 +235,12 @@ FlipPlay/
 |-- package-lock.json
 |-- README.md
 ```
+
 ## Catatan
 
-- Frontend dan backend merupakan dua repository yang berbeda.
+- Frontend dan backend berada dalam satu repository GitHub.
+- Backend Laravel berada di direktori utama repository.
+- Frontend berada di direktori `frontend/`.
 - Frontend membutuhkan backend Laravel agar fitur yang terhubung dengan API dapat berjalan.
 - Pastikan konfigurasi API pada file `.env` sesuai dengan alamat backend.
 - Jangan mengunggah file `.env` yang berisi konfigurasi lokal atau informasi rahasia ke GitHub.
@@ -210,7 +248,7 @@ FlipPlay/
 
 ## Pengembang
 
-**Nindi Laura Salsabila**
+Nindi Laura Salsabila
 
 Universitas Muhammadiyah Malang
 
