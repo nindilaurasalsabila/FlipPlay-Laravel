@@ -1,23 +1,52 @@
-﻿# FlipPlay - Backend API
+﻿# FlipPlay
 
 FlipPlay adalah platform hiburan digital untuk menampilkan dan mengelola berbagai konten hiburan seperti film, series, anime, drama, manga, dan light novel.
 
-Backend FlipPlay dikembangkan menggunakan Laravel sebagai REST API yang bertanggung jawab menangani autentikasi pengguna, pengelolaan data media, koleksi pengguna, serta fitur Creator Studio.
-
-Frontend dan backend FlipPlay disimpan dalam dua repository GitHub yang terpisah.
+Project ini dikembangkan menggunakan frontend HTML, CSS, dan JavaScript serta backend Laravel REST API. Keduanya berada dalam satu repository GitHub untuk memudahkan pengelolaan dan dokumentasi project.
 
 ## Repository
 
-**Backend Repository:**
+**GitHub Repository:**
 
 https://github.com/nindilaurasalsabila/FlipPlay-Laravel
 
-**Frontend Repository:**
+## Struktur Project
 
-https://github.com/nindilaurasalsabila/FlipPlay
+```text
+FlipPlay-Laravel/
+├── app/
+├── bootstrap/
+├── config/
+├── database/
+├── docs/
+├── postman/
+├── public/
+├── resources/
+├── routes/
+├── storage/
+├── frontend/
+│   ├── scripts/
+│   ├── src/
+│   │   └── js/
+│   ├── .env.example
+│   ├── package.json
+│   ├── package-lock.json
+│   └── README.md
+├── artisan
+├── composer.json
+├── .env.example
+└── README.md
+```
+
+Keterangan:
+- Backend Laravel berada di direktori utama repository.
+- Frontend HTML, CSS, dan JavaScript berada di direktori `frontend/`.
+- Dokumentasi endpoint tersedia di direktori `docs/`.
+- Postman Collection tersedia di direktori `postman/`.
 
 ## Teknologi yang Digunakan
 
+**Backend:**
 - PHP
 - Laravel
 - MySQL
@@ -26,36 +55,45 @@ https://github.com/nindilaurasalsabila/FlipPlay
 - Laravel Eloquent ORM
 - Laravel Migration
 - Laravel Public Storage
+
+**Frontend:**
+- HTML
+- CSS
+- JavaScript
+- Tailwind CSS
+- Fetch API
+- FormData
+
+**Pengujian:**
 - Postman
 
 ## Persyaratan
 
-Sebelum menjalankan backend, pastikan sudah menginstal:
+Sebelum menjalankan project, pastikan sudah menginstal:
 
-- PHP sesuai persyaratan project.
+- PHP sesuai persyaratan `composer.json` (minimal PHP 8.4.1).
 - Composer.
 - MySQL.
+- Node.js dan npm.
 - Web browser.
-- Postman.
-- Repository frontend FlipPlay untuk menjalankan aplikasi secara terintegrasi.
+- Python atau Visual Studio Code Live Server untuk menjalankan frontend.
+- Postman untuk pengujian API.
 
-## Instalasi dan Konfigurasi
+# Instalasi dan Konfigurasi Backend
 
-### 1. Clone Repository Backend
+### 1. Clone Repository
 
 ```bash
 git clone https://github.com/nindilaurasalsabila/FlipPlay-Laravel.git
 ```
 
-Masuk ke folder proyek:
+Masuk ke folder project:
 
 ```bash
 cd FlipPlay-Laravel
 ```
 
 ### 2. Install Dependencies
-
-Jalankan perintah:
 
 ```bash
 composer install
@@ -86,11 +124,9 @@ Buat database bernama `flipplay` melalui MySQL atau phpMyAdmin jika belum tersed
 
 Sesuaikan username dan password database dengan konfigurasi MySQL lokal.
 
-Jangan mengunggah file `.env` yang berisi informasi rahasia ke repository GitHub.
+Jangan mengunggah file `.env` yang berisi informasi rahasia ke GitHub.
 
 ### 4. Generate Application Key
-
-Jalankan perintah:
 
 ```bash
 php artisan key:generate
@@ -98,29 +134,21 @@ php artisan key:generate
 
 ### 5. Jalankan Migration
 
-Pastikan database MySQL sudah tersedia dan konfigurasi `.env` sudah benar.
-
-Kemudian jalankan:
+Pastikan database sudah tersedia dan konfigurasi `.env` sudah benar.
 
 ```bash
 php artisan migrate
 ```
 
-Perintah tersebut digunakan untuk membuat struktur tabel database berdasarkan migration Laravel.
-
 ### 6. Konfigurasi Storage
-
-Jalankan perintah:
 
 ```bash
 php artisan storage:link
 ```
 
-Perintah tersebut membuat symbolic link agar file yang disimpan pada public storage dapat diakses melalui URL publik.
+Perintah tersebut membuat symbolic link agar file yang disimpan melalui public storage dapat diakses menggunakan URL publik.
 
 ### 7. Jalankan Backend
-
-Jalankan server Laravel:
 
 ```bash
 php artisan serve --port=8001
@@ -138,20 +166,102 @@ Base URL API:
 http://127.0.0.1:8001/api
 ```
 
-Sesuaikan port apabila server dijalankan menggunakan port yang berbeda.
+# Instalasi dan Konfigurasi Frontend
 
-## Fitur Backend
+### 1. Masuk ke Folder Frontend
 
-### 1. Authentication
+Buka terminal baru dari direktori utama project, kemudian jalankan:
 
-Backend menyediakan autentikasi pengguna menggunakan JSON Web Token (JWT).
+```bash
+cd frontend
+```
 
-Fitur autentikasi meliputi:
+### 2. Install Dependencies
 
+```bash
+npm install
+```
+
+### 3. Konfigurasi Environment Frontend
+
+Salin `.env.example` menjadi `.env`.
+
+Pada Windows PowerShell:
+
+```powershell
+Copy-Item .env.example .env
+```
+
+Buka file `frontend/.env`, kemudian atur alamat backend API:
+
+```env
+API_BASE_URL=http://127.0.0.1:8001/api
+```
+
+File `.env` digunakan untuk konfigurasi lokal dan tidak diunggah ke GitHub.
+
+### 4. Generate Konfigurasi API
+
+Jalankan:
+
+```bash
+npm run generate-config
+```
+
+Perintah tersebut menjalankan script `scripts/generate-config.js` untuk menghasilkan konfigurasi API pada:
+
+```text
+src/js/config.js
+```
+
+### 5. Jalankan Frontend
+
+Pastikan terminal berada di dalam folder `frontend`, kemudian jalankan:
+
+```bash
+py -m http.server 5500 --directory src
+```
+
+Frontend dapat diakses melalui:
+
+```text
+http://127.0.0.1:5500
+```
+
+Pastikan backend Laravel juga sedang berjalan agar fitur yang membutuhkan API dapat digunakan.
+
+## Integrasi Frontend dan Backend
+
+Frontend berkomunikasi dengan backend melalui REST API menggunakan Fetch API.
+
+Integrasi meliputi:
+
+- Registrasi dan login pengguna.
+- Penyimpanan dan pengiriman token JWT.
+- Pengambilan data media.
+- Pengelolaan konten melalui Creator Studio.
+- Upload poster menggunakan FormData.
+- Pengelolaan koleksi pengguna.
+- Penanganan loading dan error dari API.
+
+Konfigurasi CORS backend mengizinkan origin frontend lokal:
+
+- `http://localhost:5500`
+- `http://127.0.0.1:5500`
+
+Jika menggunakan alamat atau port berbeda, sesuaikan konfigurasi CORS backend.
+
+# Fitur Backend
+
+## 1. Authentication
+
+Backend menyediakan autentikasi menggunakan JSON Web Token (JWT).
+
+Fitur autentikasi:
 - Registrasi pengguna.
 - Login pengguna.
 - Validasi token JWT.
-- Menampilkan informasi pengguna yang sedang login.
+- Menampilkan informasi pengguna aktif.
 - Logout pengguna.
 
 Endpoint autentikasi:
@@ -172,7 +282,7 @@ Authorization: Bearer TOKEN_JWT
 Accept: application/json
 ```
 
-### 2. Role dan Hak Akses
+## 2. Role dan Hak Akses
 
 Backend memiliki dua jenis role pengguna:
 
@@ -185,11 +295,9 @@ Pengguna dengan role `user` tidak memiliki akses ke endpoint khusus Creator Stud
 
 Akun Creator harus disiapkan melalui pengelolaan database karena registrasi publik secara otomatis memberikan role `user`.
 
-### 3. Media API
+## 3. Media API
 
 Media API digunakan untuk menampilkan dan mengelola data konten hiburan.
-
-Endpoint media:
 
 | Method | Endpoint | Fungsi |
 |---|---|---|
@@ -199,7 +307,7 @@ Endpoint media:
 | PUT/PATCH | `/api/media/{id}` | Mengubah media |
 | DELETE | `/api/media/{id}` | Menghapus media |
 
-### 4. Creator Studio API
+## 4. Creator Studio API
 
 Creator Studio API digunakan untuk mengelola konten media oleh pengguna dengan role `creator`.
 
@@ -213,18 +321,15 @@ Seluruh endpoint berikut membutuhkan autentikasi JWT dan role `creator`.
 | DELETE | `/api/creator/media/{id}` | Menghapus media |
 
 Fitur upload poster:
-
 - Mendukung format JPG, JPEG, PNG, dan WEBP.
 - Ukuran maksimal 2 MB.
 - Menggunakan `multipart/form-data`.
 - File disimpan melalui Laravel public storage.
-- Backend menghasilkan URL poster yang dapat digunakan oleh frontend.
+- Backend menghasilkan URL poster yang dapat digunakan frontend.
 
-### 5. User Collection API
+## 5. User Collection API
 
 User Collection API digunakan untuk mengelola koleksi media milik pengguna.
-
-Endpoint collection:
 
 | Method | Endpoint | Fungsi |
 |---|---|---|
@@ -234,27 +339,7 @@ Endpoint collection:
 
 Endpoint collection membutuhkan autentikasi JWT.
 
-## Integrasi Frontend
-
-Backend FlipPlay terintegrasi dengan frontend melalui REST API.
-
-Frontend menggunakan HTML, CSS, dan JavaScript dengan Fetch API untuk berkomunikasi dengan backend.
-
-Integrasi meliputi:
-
-- Registrasi dan login pengguna.
-- Pengiriman serta validasi token JWT.
-- Pengambilan data media.
-- Pengelolaan konten melalui Creator Studio.
-- Upload poster menggunakan FormData.
-- Pengelolaan koleksi pengguna.
-- Pengiriman response API kepada frontend.
-
-Repository frontend:
-
-https://github.com/nindilaurasalsabila/FlipPlay
-
-## Dokumentasi API
+# Dokumentasi API
 
 Dokumentasi endpoint API tersedia pada:
 
@@ -262,9 +347,9 @@ Dokumentasi endpoint API tersedia pada:
 docs/API_ENDPOINTS.md
 ```
 
-File tersebut berisi dokumentasi endpoint yang digunakan oleh frontend untuk berkomunikasi dengan backend.
+File tersebut berisi dokumentasi endpoint yang digunakan frontend untuk berkomunikasi dengan backend.
 
-## Pengujian API dengan Postman
+# Pengujian API dengan Postman
 
 Postman Collection tersedia pada:
 
@@ -290,7 +375,7 @@ Collection menggunakan variabel:
 - `user_id`: ID pengguna.
 - `media_id`: ID media.
 
-Pengujian dilakukan untuk memastikan endpoint API dapat memberikan response sesuai fungsinya.
+Pengujian dilakukan untuk memastikan endpoint API memberikan response sesuai fungsinya.
 
 ## HTTP Status Code
 
@@ -308,12 +393,12 @@ Pengujian dilakukan untuk memastikan endpoint API dapat memberikan response sesu
 
 ## Catatan
 
-- Backend dan frontend merupakan dua repository GitHub yang berbeda.
+- Frontend dan backend berada dalam satu repository GitHub.
 - Backend menggunakan MySQL sebagai database.
-- Konfigurasi database disimpan pada file `.env`.
+- Konfigurasi lokal disimpan dalam file `.env` masing-masing bagian.
 - Jangan mengunggah file `.env` yang berisi informasi rahasia ke GitHub.
 - Pastikan database sudah dikonfigurasi sebelum menjalankan migration.
-- Pastikan backend berjalan sebelum frontend menggunakan fitur yang membutuhkan API.
+- Pastikan backend berjalan sebelum menggunakan fitur frontend yang membutuhkan API.
 
 ## Pengembang
 

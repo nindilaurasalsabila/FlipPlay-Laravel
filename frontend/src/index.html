@@ -1,0 +1,181 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="FlipPlay adalah platform hiburan digital untuk menikmati anime, drama, manga, dan light novel.">
+
+    <title>FlipPlay | Digital Entertainment</title>
+
+    <link rel="stylesheet" href="./output.css">
+    <link rel="stylesheet" href="./flipplay.css">
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <header class="fp-navbar">
+        <div class="fp-container fp-navbar-inner">
+
+            <a href="#home" class="fp-brand">
+                <span class="fp-logo">F</span>
+                <span>Flip<span>Play</span></span>
+            </a>
+
+            <nav class="fp-nav-links">
+                <a href="#home">Beranda</a>
+                <a href="#catalog">Katalog</a>
+            </nav>
+
+            <div id="authMenu" class="fp-auth-menu">
+                <a href="./auth.html" class="fp-login-link">
+                    Login / Register
+                </a>
+            </div>
+
+        </div>
+    </header>
+
+    <main>
+
+        <!-- HERO -->
+        <section id="home" class="fp-hero">
+            <div class="fp-hero-glow"></div>
+
+            <div class="fp-container fp-hero-content">
+
+                <span class="fp-eyebrow">
+                    DIGITAL ENTERTAINMENT PLATFORM
+                </span>
+
+                <h1>
+                    Satu Platform.<br>
+                    <span>Semua Hiburan.</span>
+                </h1>
+
+                <p>
+                    Nikmati dunia hiburan digital dalam satu tempat.
+                    Temukan anime, drama Asia, manga, dan light novel
+                    favoritmu bersama FlipPlay.
+                </p>
+
+                <a href="#catalog" class="fp-primary-button">
+                    Jelajahi Katalog <span>→</span>
+                </a>
+
+                <div class="fp-hero-caption">
+                    YOUR ENTERTAINMENT, YOUR WORLD.
+                </div>
+
+            </div>
+        </section>
+
+        <!-- KATALOG KATEGORI -->
+        <section id="catalog" class="fp-section">
+            <div class="fp-container">
+
+                <div class="fp-section-heading">
+                    <div>
+                        <span class="fp-section-label">EXPLORE CONTENT</span>
+                        <h2>Jelajahi Katalog</h2>
+                        <p>Pilih hiburan favoritmu dan mulai petualanganmu.</p>
+                    </div>
+                </div>
+
+                <div class="fp-category-grid">
+
+                    <article class="fp-category-card">
+                        <div class="fp-category-icon">🎬</div>
+                        <div>
+                            <h3>Anime</h3>
+                            <p>Temukan berbagai cerita anime menarik.</p>
+                        </div>
+                        <span class="fp-category-arrow">↗</span>
+                    </article>
+
+                    <article class="fp-category-card">
+                        <div class="fp-category-icon">🍿</div>
+                        <div>
+                            <h3>Asian Drama</h3>
+                            <p>Nikmati drama dari berbagai negara Asia.</p>
+                        </div>
+                        <span class="fp-category-arrow">↗</span>
+                    </article>
+
+                    <article class="fp-category-card">
+                        <div class="fp-category-icon">📖</div>
+                        <div>
+                            <h3>Manga</h3>
+                            <p>Jelajahi koleksi cerita bergambar.</p>
+                        </div>
+                        <span class="fp-category-arrow">↗</span>
+                    </article>
+
+                    <article class="fp-category-card">
+                        <div class="fp-category-icon">📚</div>
+                        <div>
+                            <h3>Light Novel</h3>
+                            <p>Masuki dunia cerita dan imajinasi.</p>
+                        </div>
+                        <span class="fp-category-arrow">↗</span>
+                    </article>
+
+                </div>
+
+                <!-- KONTEN API -->
+                <div class="fp-latest-section">
+
+                    <div class="fp-section-heading">
+                        <div>
+                            <span class="fp-section-label">LATEST RELEASE</span>
+                            <h2>Konten Terbaru</h2>
+                            <p>
+                                Temukan konten terbaru yang dipublikasikan
+                                oleh Creator FlipPlay.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div id="creatorCatalog">
+                        <div class="fp-loading">
+                            Memuat konten FlipPlay...
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="fp-footer">
+        <div class="fp-container">
+
+            <a href="#home" class="fp-brand fp-footer-brand">
+                <span class="fp-logo">F</span>
+                <span>Flip<span>Play</span></span>
+            </a>
+
+            <p>
+                Satu platform untuk semua hiburan digital favoritmu.
+            </p>
+
+            <div class="fp-footer-line"></div>
+
+            <small>
+                © 2026 FlipPlay. All rights reserved.
+            </small>
+
+        </div>
+    </footer>
+
+    <script src="./js/config.js"></script>
+    <script src="./js/navbar.js"></script>
+    <script src="./js/catalog.js"></script>
+
+</body>
+</html>
