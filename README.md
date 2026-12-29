@@ -1,91 +1,167 @@
 ﻿# FlipPlay - Backend API
 
-FlipPlay adalah platform hiburan digital untuk menampilkan dan mengelola konten film, series, anime, drama, manga, dan light novel.
+FlipPlay adalah platform hiburan digital untuk menampilkan dan mengelola berbagai konten hiburan seperti film, series, anime, drama, manga, dan light novel.
 
-Backend menggunakan Laravel sebagai REST API untuk autentikasi JWT, pengelolaan media, koleksi pengguna, dan Creator Studio.
+Backend FlipPlay dikembangkan menggunakan Laravel sebagai REST API yang bertanggung jawab menangani autentikasi pengguna, pengelolaan data media, koleksi pengguna, serta fitur Creator Studio.
 
-## Teknologi
+Frontend dan backend FlipPlay disimpan dalam dua repository GitHub yang terpisah.
+
+## Repository
+
+**Backend Repository:**
+
+https://github.com/nindilaurasalsabila/FlipPlay-Laravel
+
+**Frontend Repository:**
+
+https://github.com/nindilaurasalsabila/FlipPlay
+
+## Teknologi yang Digunakan
 
 - PHP
 - Laravel
-- SQLite
-- JWT Authentication
+- MySQL
 - REST API
-- File Storage
+- JWT Authentication
+- Laravel Eloquent ORM
+- Laravel Migration
+- Laravel Public Storage
 - Postman
 
 ## Persyaratan
 
-- PHP sesuai versi project
-- Composer
-- SQLite
-- Browser
-- Postman
-- Frontend FlipPlay
+Sebelum menjalankan backend, pastikan sudah menginstal:
 
-## Instalasi
+- PHP sesuai persyaratan project.
+- Composer.
+- MySQL.
+- Web browser.
+- Postman.
+- Repository frontend FlipPlay untuk menjalankan aplikasi secara terintegrasi.
 
-1. Masuk ke folder backend.
-2. Install dependency:
+## Instalasi dan Konfigurasi
+
+### 1. Clone Repository Backend
+
+```bash
+git clone https://github.com/nindilaurasalsabila/FlipPlay-Laravel.git
+```
+
+Masuk ke folder proyek:
+
+```bash
+cd FlipPlay-Laravel
+```
+
+### 2. Install Dependencies
+
+Jalankan perintah:
 
 ```bash
 composer install
 ```
 
-3. Salin konfigurasi:
+### 3. Konfigurasi Environment
 
-```bash
-copy .env.example .env
+Salin file `.env.example` menjadi `.env`.
+
+Pada Windows PowerShell:
+
+```powershell
+Copy-Item .env.example .env
 ```
 
-4. Buat application key:
+Buka file `.env`, kemudian sesuaikan konfigurasi database MySQL:
+
+```env
+DB_CONNECTION=mysql
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_DATABASE=flipplay
+DB_USERNAME=root
+DB_PASSWORD=
+```
+
+Buat database bernama `flipplay` melalui MySQL atau phpMyAdmin jika belum tersedia.
+
+Sesuaikan username dan password database dengan konfigurasi MySQL lokal.
+
+Jangan mengunggah file `.env` yang berisi informasi rahasia ke repository GitHub.
+
+### 4. Generate Application Key
+
+Jalankan perintah:
 
 ```bash
 php artisan key:generate
 ```
 
-5. Pastikan file database SQLite tersedia. Jika belum ada, buat file:
+### 5. Jalankan Migration
 
-```powershell
-New-Item database/database.sqlite -ItemType File
-```
+Pastikan database MySQL sudah tersedia dan konfigurasi `.env` sudah benar.
 
-6. Jalankan migrasi:
+Kemudian jalankan:
 
 ```bash
 php artisan migrate
 ```
 
-7. Buat symbolic link storage:
+Perintah tersebut digunakan untuk membuat struktur tabel database berdasarkan migration Laravel.
+
+### 6. Konfigurasi Storage
+
+Jalankan perintah:
 
 ```bash
 php artisan storage:link
 ```
 
-8. Jalankan server:
+Perintah tersebut membuat symbolic link agar file yang disimpan pada public storage dapat diakses melalui URL publik.
+
+### 7. Jalankan Backend
+
+Jalankan server Laravel:
 
 ```bash
-php artisan serve
+php artisan serve --port=8001
 ```
 
-Backend berjalan pada:
+Backend dapat diakses melalui:
 
-`http://127.0.0.1:8000`
+```text
+http://127.0.0.1:8001
+```
 
-Catatan: sesuaikan konfigurasi `.env` dengan database yang digunakan project. Jangan mengganti `.env` aktif jika database sudah berisi data project.
+Base URL API:
 
-## Authentication
+```text
+http://127.0.0.1:8001/api
+```
 
-API menggunakan JWT (JSON Web Token).
+Sesuaikan port apabila server dijalankan menggunakan port yang berbeda.
+
+## Fitur Backend
+
+### 1. Authentication
+
+Backend menyediakan autentikasi pengguna menggunakan JSON Web Token (JWT).
+
+Fitur autentikasi meliputi:
+
+- Registrasi pengguna.
+- Login pengguna.
+- Validasi token JWT.
+- Menampilkan informasi pengguna yang sedang login.
+- Logout pengguna.
 
 Endpoint autentikasi:
 
 | Method | Endpoint | Fungsi |
 |---|---|---|
 | POST | `/api/register` | Registrasi pengguna |
-| POST | `/api/login` | Login |
+| POST | `/api/login` | Login pengguna |
 | GET | `/api/me` | Informasi pengguna aktif |
-| POST | `/api/logout` | Logout |
+| POST | `/api/logout` | Logout pengguna |
 
 Register publik secara otomatis membuat akun dengan role `user`.
 
@@ -96,47 +172,59 @@ Authorization: Bearer TOKEN_JWT
 Accept: application/json
 ```
 
-## Role dan Akses
+### 2. Role dan Hak Akses
+
+Backend memiliki dua jenis role pengguna:
 
 - `user`: pengguna biasa.
-- `creator`: pengguna yang memiliki akses Creator Studio.
+- `creator`: pengguna yang memiliki akses ke Creator Studio.
 
-Creator Studio dilindungi middleware autentikasi dan middleware role `creator`.
+Creator Studio dilindungi menggunakan middleware autentikasi dan middleware role `creator`.
 
-Akun creator harus disiapkan melalui pengelolaan database karena register publik membuat role `user`.
+Pengguna dengan role `user` tidak memiliki akses ke endpoint khusus Creator Studio.
 
-## Media API
+Akun Creator harus disiapkan melalui pengelolaan database karena registrasi publik secara otomatis memberikan role `user`.
 
-Endpoint media digunakan untuk menampilkan, menambah, mengubah, dan menghapus konten.
+### 3. Media API
+
+Media API digunakan untuk menampilkan dan mengelola data konten hiburan.
+
+Endpoint media:
 
 | Method | Endpoint | Fungsi |
 |---|---|---|
 | GET | `/api/media` | Menampilkan semua media |
-| GET | `/api/media/{id}` | Detail media |
+| GET | `/api/media/{id}` | Menampilkan detail media |
 | POST | `/api/media` | Menambahkan media |
 | PUT/PATCH | `/api/media/{id}` | Mengubah media |
 | DELETE | `/api/media/{id}` | Menghapus media |
 
-## Creator Studio API
+### 4. Creator Studio API
 
-Semua endpoint berikut membutuhkan token JWT dan role `creator`.
+Creator Studio API digunakan untuk mengelola konten media oleh pengguna dengan role `creator`.
+
+Seluruh endpoint berikut membutuhkan autentikasi JWT dan role `creator`.
 
 | Method | Endpoint | Fungsi |
 |---|---|---|
-| GET | `/api/creator/media` | Daftar media Creator Studio |
-| POST | `/api/creator/media` | Upload media |
+| GET | `/api/creator/media` | Menampilkan daftar media |
+| POST | `/api/creator/media` | Menambahkan media |
 | PUT/PATCH | `/api/creator/media/{id}` | Mengubah media |
 | DELETE | `/api/creator/media/{id}` | Menghapus media |
 
-Upload poster menggunakan `multipart/form-data`.
+Fitur upload poster:
 
-Ketentuan file poster:
-- JPG, JPEG, PNG, atau WEBP.
-- Maksimal ukuran 2 MB.
+- Mendukung format JPG, JPEG, PNG, dan WEBP.
+- Ukuran maksimal 2 MB.
+- Menggunakan `multipart/form-data`.
+- File disimpan melalui Laravel public storage.
+- Backend menghasilkan URL poster yang dapat digunakan oleh frontend.
 
-File poster disimpan melalui Laravel public storage dan dapat diakses melalui URL storage.
+### 5. User Collection API
 
-## User Collection API
+User Collection API digunakan untuk mengelola koleksi media milik pengguna.
+
+Endpoint collection:
 
 | Method | Endpoint | Fungsi |
 |---|---|---|
@@ -146,47 +234,70 @@ File poster disimpan melalui Laravel public storage dan dapat diakses melalui UR
 
 Endpoint collection membutuhkan autentikasi JWT.
 
+## Integrasi Frontend
+
+Backend FlipPlay terintegrasi dengan frontend melalui REST API.
+
+Frontend menggunakan HTML, CSS, dan JavaScript dengan Fetch API untuk berkomunikasi dengan backend.
+
+Integrasi meliputi:
+
+- Registrasi dan login pengguna.
+- Pengiriman serta validasi token JWT.
+- Pengambilan data media.
+- Pengelolaan konten melalui Creator Studio.
+- Upload poster menggunakan FormData.
+- Pengelolaan koleksi pengguna.
+- Pengiriman response API kepada frontend.
+
+Repository frontend:
+
+https://github.com/nindilaurasalsabila/FlipPlay
+
 ## Dokumentasi API
 
-Dokumentasi endpoint lengkap tersedia di:
+Dokumentasi endpoint API tersedia pada:
 
-`docs/API_ENDPOINTS.md`
+```text
+docs/API_ENDPOINTS.md
+```
 
-## Postman Collection
+File tersebut berisi dokumentasi endpoint yang digunakan oleh frontend untuk berkomunikasi dengan backend.
 
-File Postman Collection tersedia di:
+## Pengujian API dengan Postman
 
-`postman/FlipPlay.postman_collection.json`
+Postman Collection tersedia pada:
 
-Cara menggunakan:
+```text
+postman/FlipPlay.postman_collection.json
+```
+
+Cara menggunakan Postman Collection:
+
 1. Buka aplikasi Postman.
-2. Pilih Import.
+2. Pilih menu Import.
 3. Pilih file `FlipPlay.postman_collection.json`.
 4. Jalankan backend Laravel.
-5. Lakukan login untuk mendapatkan JWT.
-6. Gunakan request yang tersedia untuk menguji endpoint.
+5. Pastikan variabel `base_url` sesuai dengan alamat backend.
+6. Lakukan registrasi atau login untuk memperoleh token JWT.
+7. Gunakan token JWT untuk menguji endpoint yang membutuhkan autentikasi.
+8. Jalankan request yang tersedia untuk menguji API.
 
-Collection memiliki variabel `base_url`, `token`, `user_id`, dan `media_id`.
+Collection menggunakan variabel:
 
-## Frontend
+- `base_url`: alamat backend API.
+- `token`: token JWT pengguna.
+- `user_id`: ID pengguna.
+- `media_id`: ID media.
 
-Frontend FlipPlay berada pada repository/folder terpisah.
-
-Frontend menggunakan JavaScript untuk:
-- Registrasi dan login.
-- Menyimpan JWT di localStorage.
-- Mengirim token pada request terlindungi.
-- Menampilkan konten media.
-- Mengatur tampilan berdasarkan role.
-- Mengunggah poster melalui FormData.
-- Menampilkan loading dan pesan error.
+Pengujian dilakukan untuk memastikan endpoint API dapat memberikan response sesuai fungsinya.
 
 ## HTTP Status Code
 
 | Status | Keterangan |
 |---|---|
-| 200 | Berhasil |
-| 201 | Berhasil membuat data |
+| 200 | Request berhasil |
+| 201 | Data berhasil dibuat |
 | 400 | Request tidak dapat diproses |
 | 401 | Belum login atau token tidak valid |
 | 403 | Akses ditolak |
@@ -197,4 +308,17 @@ Frontend menggunakan JavaScript untuk:
 
 ## Catatan
 
-README ini mendokumentasikan backend FlipPlay. Konfigurasi `.env` aktif dan database project harus dipertahankan ketika melakukan pengembangan lanjutan.
+- Backend dan frontend merupakan dua repository GitHub yang berbeda.
+- Backend menggunakan MySQL sebagai database.
+- Konfigurasi database disimpan pada file `.env`.
+- Jangan mengunggah file `.env` yang berisi informasi rahasia ke GitHub.
+- Pastikan database sudah dikonfigurasi sebelum menjalankan migration.
+- Pastikan backend berjalan sebelum frontend menggunakan fitur yang membutuhkan API.
+
+## Pengembang
+
+**Nindi Laura Salsabila**
+
+Universitas Muhammadiyah Malang
+
+Program Studi Informatika
